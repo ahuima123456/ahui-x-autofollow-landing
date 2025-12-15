@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>阿灰 - X 自动关注设置｜OldTwitter 优化｜自动关注更聪明</title>
+  <meta name="description" content="阿灰出品｜X / Twitter 自动关注工具：OldTwitter 适配、永不关注 ❌🕒↻、粉丝/关注数过滤、跳过链接/钱包/已关注你、浮动进度条。"/>
+  <meta property="og:title" content="阿灰 - X 自动关注设置" />
+  <meta property="og:description" content="OldTwitter 优化｜永不关注 ❌🕒↻｜更干净、更安全的自动关注" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <img class="brand__logo" src="./assets/logo.jpg" alt="阿灰 Logo" />
+        <div class="brand__text">
+          <div class="brand__name">阿灰 - X 自动关注设置</div>
+          <div class="brand__tag">OldTwitter 优化 · 更聪明的自动关注</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#features" data-i18n="nav_features">功能</a>
+        <a href="#how" data-i18n="nav_how">如何使用</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#download" class="pill" data-i18n="nav_download">下载</a>
+        <button id="langBtn" class="ghost" type="button" aria-label="Toggle language">中文 / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <div class="badge">
+            <span class="badge__dot"></span>
+            <span data-i18n="badge">v1.11 · 专业版 UI · 适配 OldTwitter</span>
+          </div>
+
+          <h1 class="hero__title" data-i18n="hero_title">
+            让自动关注更干净：只关注“真正活跃”的账号
+          </h1>
+          <p class="hero__subtitle" data-i18n="hero_subtitle">
+            过滤 ❌ 不活跃、🕒 长期不活跃、↻ 转推/复读号。支持粉丝/关注数门槛、跳过链接/钱包/已关注你。
+            还有浮动进度条与一键取消，放心跑。
+          </p>
+
+          <div class="hero__cta" id="download">
+            <a class="btn primary" href="#" data-i18n="cta_chrome">Chrome 安装（填你的链接）</a>
+            <a class="btn secondary" href="#" data-i18n="cta_zip">下载 ZIP（本地安装）</a>
+          </div>
+
+          <div class="hero__note" data-i18n="hero_note">
+            提示：建议设置 1500–3000ms 延迟，降低频率更安全。
+          </div>
+
+          <div class="trust">
+            <div class="trust__item">
+              <div class="trust__k">OldTwitter</div>
+              <div class="trust__v" data-i18n="trust_1">图标异步加载也能稳定识别</div>
+            </div>
+            <div class="trust__item">
+              <div class="trust__k">❌🕒↻</div>
+              <div class="trust__v" data-i18n="trust_2">强制永不关注（硬规则）</div>
+            </div>
+            <div class="trust__item">
+              <div class="trust__k">UI</div>
+              <div class="trust__v" data-i18n="trust_3">设置页卡片化 + 高级配色</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="mock">
+            <div class="mock__top">
+              <div class="mock__dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mock__title">阿灰 - X 自动关注设置</div>
+              <div class="mock__pill">⚡ Active only</div>
+            </div>
+
+            <div class="mock__body">
+              <div class="summary">
+                <div class="summary__title">📌 <span data-i18n="summary_title">当前策略</span></div>
+                <ul class="summary__list">
+                  <li data-i18n="summary_1">只关注：无图标活跃账号</li>
+                  <li data-i18n="summary_2">永不关注：❌ 🕒 ↻</li>
+                  <li data-i18n="summary_3">跳过：链接 / 钱包 / 已关注你</li>
+                  <li data-i18n="summary_4">支持：粉丝/关注数门槛</li>
+                </ul>
+              </div>
+
+              <div class="rowcard">
+                <div class="rowcard__left">
+                  <div class="icon">⚡</div>
+                  <div>
+                    <div class="rowcard__t" data-i18n="mock_card_title">活跃度过滤</div>
+                    <div class="rowcard__s" data-i18n="mock_card_sub">图标稳定检测 + 硬黑名单</div>
+                  </div>
+                </div>
+                <div class="toggle on" aria-hidden="true"></div>
+              </div>
+
+              <div class="rowcard">
+                <div class="rowcard__left">
+                  <div class="icon">📊</div>
+                  <div>
+                    <div class="rowcard__t" data-i18n="mock_card2_title">数量过滤</div>
+                    <div class="rowcard__s" data-i18n="mock_card2_sub">Max followers / following</div>
+                  </div>
+                </div>
+                <div class="chip">≤ 100</div>
+              </div>
+
+              <div class="floating">
+                <div class="floating__left">
+                  <div class="spinner"></div>
+                  <div><span data-i18n="floating">Following</span> <b>2</b>/15</div>
+                </div>
+                <button class="floating__cancel" type="button">CANCEL</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="h2" data-i18n="features_title">核心功能</h2>
+        <p class="lead" data-i18n="features_lead">为 OldTwitter + 新版 X 打造的“可控自动关注”。少踩坑，多命中。</p>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card__icon">🛡</div>
+            <h3 data-i18n="f1_t">永不关注（硬规则）</h3>
+            <p data-i18n="f1_s">无论任何模式，遇到 ❌ / 🕒 / ↻ 直接跳过，避免脏关注。</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">⚡</div>
+            <h3 data-i18n="f2_t">OldTwitter 图标稳定检测</h3>
+            <p data-i18n="f2_s">图标异步加载也能正确识别，不会误把 🕒 当作活跃。</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">📊</div>
+            <h3 data-i18n="f3_t">粉丝/关注数过滤</h3>
+            <p data-i18n="f3_s">支持只关注 followers ≤ 100 / following ≤ 100 等策略。</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">🚫</div>
+            <h3 data-i18n="f4_t">跳过链接 / 钱包 / 已关注你</h3>
+            <p data-i18n="f4_s">减少 bot / 拉群 / 空投盘账号，关注更干净。</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">🧠</div>
+            <h3 data-i18n="f5_t">设置页卡片化 UI</h3>
+            <p data-i18n="f5_s">分区清晰、配色高级，跑之前一眼看懂当前策略。</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">🧩</div>
+            <h3 data-i18n="f6_t">浮动进度条 + CANCEL</h3>
+            <p data-i18n="f6_s">页面左上角实时显示 2/15，可随时取消，体验更像“产品”。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how">
+      <div class="container">
+        <h2 class="h2" data-i18n="how_title">如何使用</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step__n">1</div>
+            <div>
+              <div class="step__t" data-i18n="how_1t">安装扩展</div>
+              <div class="step__s" data-i18n="how_1s">从 Chrome Web Store（推荐）或 ZIP 本地安装。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__n">2</div>
+            <div>
+              <div class="step__t" data-i18n="how_2t">打开设置页</div>
+              <div class="step__s" data-i18n="how_2s">点击扩展图标 → Settings，设置过滤规则并保存。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__n">3</div>
+            <div>
+              <div class="step__t" data-i18n="how_3t">开始运行</div>
+              <div class="step__s" data-i18n="how_3s">回到 X/Twitter 页面，点 Start，左上角显示进度。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__n">4</div>
+            <div>
+              <div class="step__t" data-i18n="how_4t">随时取消</div>
+              <div class="step__s" data-i18n="how_4s">点击 CANCEL 或 Stop，立即停止。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout__t" data-i18n="callout_t">建议参数（更稳）</div>
+          <div class="callout__s" data-i18n="callout_s">Delay：1500–3000ms · Max follows：15–30 · Activity：Active only（无图标）</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="h2" data-i18n="faq_title">FAQ</h2>
+
+        <details class="faq">
+          <summary data-i18n="q1">会不会误关注 🕒 或 ❌？</summary>
+          <p data-i18n="a1">不会。OldTwitter 下有“硬规则”永不关注 ❌🕒↻，并且做了图标稳定检测。</p>
+        </details>
+
+        <details class="faq">
+          <summary data-i18n="q2">为什么建议慢一点？</summary>
+          <p data-i18n="a2">更接近人类操作，降低风控触发概率。建议 1500–3000ms。</p>
+        </details>
+
+        <details class="faq">
+          <summary data-i18n="q3">能不能更精准识别机器人？</summary>
+          <p data-i18n="a3">目前用“链接/钱包/关键词”等轻量过滤。后续可做“打开资料页二次验证”模式（更准但更慢）。</p>
+        </details>
+
+        <div class="footercta">
+          <div>
+            <div class="footercta__t" data-i18n="footercta_t">准备好了？</div>
+            <div class="footercta__s" data-i18n="footercta_s">把你的 Chrome 商店链接或下载链接填到按钮里就能上线推广。</div>
+          </div>
+          <a class="btn primary" href="#download" data-i18n="footercta_btn">去下载</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <div class="footer__brand">阿灰 - X 自动关注设置</div>
+        <div class="footer__meta" data-i18n="footer_meta">© <span id="year"></span> 阿灰 · Made for OldTwitter + X</div>
+      </div>
+      <div class="footer__right">
+        <a href="#top" data-i18n="backtop">回到顶部</a>
+        <a href="#" data-i18n="contact">联系：填你的邮箱/Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
